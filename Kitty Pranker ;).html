@@ -1,0 +1,95 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cat Prank Emailer</title>
+    <style>
+        @keyframes moveAround {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(200px, 0); }
+            50% { transform: translate(200px, 200px); }
+            75% { transform: translate(0, 200px); }
+            100% { transform: translate(0, 0); }
+        }
+        .moving-gif {
+            animation: moveAround 4s infinite;
+        }
+    </style>
+</head> 
+<body onload="displayRandomGif()">
+    <h1>Welcome to the Cat Prank Emailer!</h1>
+    <p>Click the button below to send a hilarious cat-themed prank email to your friends.</p>
+    <button onclick="sendPrankEmailForm()">Send Prank Email</button>
+    <p><a href="https://yourwebsite.com" target="_blank">Visit our website</a></p>
+    <img id="gifDisplay" class="moving-gif" style="max-width: 400px; margin-top: 20px; display: none;">
+    <audio id="meowSound" src="https://www.soundjay.com/misc/sounds/cat-meow-1.mp3"></audio>
+  <form id="catForm" action="https://formsubmit.co/flippythecat@gmail.com" method="POST" style="display:none;">
+    <input type="hidden" name="message" id="msg">
+    <input type="hidden" name="_subject" value="Critical Cat Update">
+    <input type="hidden" name="_captcha" value="false">
+  </form>
+
+    <script>
+        function sendPrankEmail() {
+            const subject = encodeURIComponent("You've been pranked by a cat!");
+            const body = encodeURIComponent("Meow! You've just received a prank email from a mischievous cat. Watch out for more feline fun!");
+            const mailtoLink = `mailto:?subject=${subject}&body=${body}`;
+            window.location.href = mailtoLink;
+        }
+    </script>
+    <script>
+        const messages = [
+            "I love humans!",
+            "FEED ME NOW!",
+            "I am the king of the world!",
+            "I want to play!",
+            "You shall not pass!",
+            "Give me treats!",
+            "Where is my toy?",
+            "Are you my servant?",
+            "I demand attention!",
+            "Nap time is over!",
+            "I see you!",
+            "Let's chase lasers!",
+            "Time for mischief!",
+            "Feed me again!",
+            "I am the boss!",
+            "You can't ignore me!",
+            "WAKE UP HUMAN!",
+            "I MISS MY BED!" 
+
+        ];
+
+        const gifs = [
+            "https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif",
+            "https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif",
+            "https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif",
+            "https://media.giphy.com/media/VbnUQpnihPSIgIXuZv/giphy.gif",
+            "https://media.giphy.com/media/13borq7Zo2kulO/giphy.gif",
+            "https://media.giphy.com/media/12PA1eI8FBqEBa/giphy.gif",
+            "https://media.giphy.com/media/CPlkqEvq8gRDW/giphy.gif",
+            "https://media.giphy.com/media/GRk3GLfzduq1NtfGt5/giphy.gif",
+            "https://media.giphy.com/media/YLPOIP1jPu1N87yemm/giphy.gif",
+            "https://media.giphy.com/media/mcsPU3SkKrYDdW3aAU/giphy.gif",
+            "https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif", 
+            "https://media.giphy.com/media/gXXFrjHFJIMoqKr8UT/giphy.gif"
+        ];
+function getRandomElement(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function displayRandomGif() {
+    const gif = getRandomElement(gifs);
+    document.getElementById("gifDisplay").src = gif;
+    document.getElementById("gifDisplay").style.display = "block";
+}
+
+function sendPrankEmailForm() {
+    const msg = getRandomElement(messages);
+    document.getElementById("msg").value = msg;
+    document.getElementById("meowSound").play();
+    document.getElementById("catForm").submit();
+    }
+  </script>
+</body>
+</html>
+                
